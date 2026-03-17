@@ -1,0 +1,11 @@
+.page { min-height: 100vh; padding-top: 52px; background: var(--cream); padding-bottom: 80px; }
+.wrap { max-width: 700px; margin: 0 auto; padding: clamp(20px,4vw,48px) clamp(16px,4vw,32px); }
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px,6vw,48px);
+  color: var(--navy);
+  letter-spacing: 3px;
+  border-bottom: 3px solid var(--navy);
+  padding-bottom: 8px;
+  margin-bottom: 28px;
+}

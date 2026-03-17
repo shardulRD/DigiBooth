@@ -1,0 +1,9 @@
+.bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.box { background: var(--cream); border: 3px solid var(--navy); max-width: 420px; width: 100%; padding: clamp(16px,4vw,28px); position: relative; }
+.close { position: absolute; top: 10px; right: 14px; font-size: 22px; background: none; border: none; color: var(--navy); font-weight: 700; line-height: 1; }
+.title { font-family: var(--font-display); font-size: 26px; letter-spacing: 2px; color: var(--navy); margin-bottom: 14px; }
+.preview { border: 2px solid var(--navy); margin-bottom: 16px; background: #fff; overflow: hidden; }
+.btns { display: flex; flex-direction: column; gap: 8px; }
+.btn { width: 100%; padding: 11px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; text-transform: uppercase; letter-spacing: .5px; transition: all .2s; }
+.btn:hover { background: var(--navy); color: var(--cream); }
+.btnOk { background: #22c55e !important; color: #fff !important; border-color: #22c55e !important; }

@@ -1,0 +1,163 @@
+.page { min-height: 100vh; padding-top: 52px; background: var(--cream); padding-bottom: 40px; }
+.wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: clamp(16px,3vw,32px) clamp(12px,3vw,24px);
+  display: grid; grid-template-columns: 1fr 340px; gap: clamp(16px,3vw,28px); align-items: start;
+}
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+@media (min-width: 1200px) { .wrap { grid-template-columns: 1fr 380px; } }
+
+.leftCol, .rightCol { display: flex; flex-direction: column; gap: clamp(12px,2vw,18px); }
+
+.secHead {
+  font-family: var(--font-display); font-size: clamp(20px,4vw,28px); color: var(--navy);
+  letter-spacing: 2px; border-bottom: 2.5px solid var(--navy); padding-bottom: 4px;
+}
+.subHead {
+  font-family: var(--font-display); font-size: 16px; color: var(--navy);
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+
+/* chips */
+.chipRow { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.chip {
+  flex-shrink: 0; padding: 6px 12px; border: 2px solid #ccc; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+  transition: all .15s; white-space: nowrap; background: #fff; color: #555;
+}
+.chipActive { border-color: var(--navy) !important; background: var(--navy) !important; color: var(--cream) !important; }
+
+/* viewfinder */
+.vfOuter {
+  border: 3px solid var(--navy); background: #111; position: relative;
+  width: 100%; aspect-ratio: 4/3; overflow: hidden;
+}
+.video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vfPh {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; color: #aaa;
+  gap: 8px; font-family: var(--font-hand); font-size: 18px;
+}
+.flash { position: absolute; inset: 0; background: #fff; z-index: 10; border-radius: 2px; }
+.countdown {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: clamp(60px,15vw,100px); color: #fff;
+  text-shadow: 0 0 30px rgba(0,0,0,.6); z-index: 5; animation: numPop .9s ease-out forwards;
+}
+@keyframes numPop {
+  0%{opacity:0;transform:scale(.3)} 25%{opacity:1;transform:scale(1.15)}
+  75%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.5)}
+}
+.tick { position: absolute; width: 16px; height: 16px; border-style: solid; border-color: var(--navy); }
+.tl { top:8px;left:8px;border-width:2px 0 0 2px; }
+.tr { top:8px;right:8px;border-width:2px 2px 0 0; }
+.bl { bottom:8px;left:8px;border-width:0 0 2px 2px; }
+.br { bottom:8px;right:8px;border-width:0 2px 2px 0; }
+.brandTag {
+  position: absolute; bottom: 8px; right: 10px; border: 1px solid #888;
+  padding: 2px 8px; font-size: 10px; font-weight: 700; letter-spacing: 1px; border-radius: 2px; z-index: 3;
+}
+
+/* toggles */
+.togRow { display: flex; gap: 8px; }
+.tog {
+  flex: 1; padding: 9px 4px; border: 2px solid var(--navy); background: #fff;
+  font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+  transition: all .15s; color: var(--navy);
+}
+.tog:hover, .togActive { background: var(--navy); color: var(--cream); }
+
+/* filters */
+.filterGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.filterOpt {
+  border: 2px solid #ccc; border-radius: 6px; padding: 8px 4px; cursor: pointer;
+  text-align: center; transition: all .15s; font-size: 10px; font-weight: 600;
+  letter-spacing: .5px; text-transform: uppercase; display: flex; flex-direction: column;
+  align-items: center; gap: 4px; background: #fff; color: #555;
+}
+.filterActive { border-color: var(--navy) !important; border-width: 2.5px; background: rgba(30,45,74,.06); color: var(--navy); }
+.filterDot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #ddd; }
+
+/* upload */
+.uploadZone {
+  display: flex; flex-direction: column; align-items: center;
+  border: 2px dashed var(--navy); padding: clamp(14px,3vw,24px);
+  text-align: center; cursor: pointer; background: rgba(255,255,255,.5); border-radius: 4px;
+  transition: background .2s; gap: 6px;
+}
+.uploadZone:hover { background: rgba(30,45,74,.05); }
+.uploadZone p { font-family: var(--font-hand); font-size: 16px; color: var(--navy); opacity: .8; }
+.uploadZone span { font-size: 12px; opacity: .6; }
+
+/* watermark */
+.wmWrap { display: flex; flex-direction: column; gap: 8px; }
+.wmInputRow { display: flex; gap: 8px; }
+.wmInput {
+  flex: 1; padding: 10px 12px; border: 2px solid var(--navy); background: #fff;
+  font-family: var(--font-hand); font-size: 16px; color: var(--navy); outline: none; letter-spacing: .5px;
+}
+.wmClear {
+  padding: 10px 12px; border: 2px solid #ccc; background: #fff; font-size: 12px;
+  color: #888; transition: all .2s;
+}
+.wmClear:hover { border-color: var(--navy); color: var(--navy); }
+.wmPosRow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.wmPosLabel { font-size: 12px; color: #888; font-weight: 500; }
+.wmPos {
+  padding: 5px 10px; border: 1.5px solid #ccc; background: #fff; font-size: 11px;
+  font-weight: 600; letter-spacing: .3px; transition: all .15s; color: #555; border-radius: 3px;
+}
+.wmPosActive { border-color: var(--navy) !important; background: var(--navy) !important; color: var(--cream) !important; }
+.wmNote { font-family: var(--font-hand); font-size: 12px; color: #aaa; padding: 6px 8px; background: rgba(0,0,0,.04); border-radius: 4px; }
+
+/* shot counter */
+.shotCounter { display: flex; gap: 8px; align-items: center; justify-content: center; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--navy); background: transparent; transition: all .3s; }
+.dotTaken { background: var(--navy); }
+.shotsLabel { font-family: var(--font-hand); font-size: 14px; color: #555; }
+
+/* shoot button */
+.shootBtn {
+  width: 100%; padding: clamp(12px,2.5vw,16px);
+  border: 3px solid var(--navy); background: var(--navy); color: var(--cream);
+  font-family: var(--font-display); font-size: clamp(18px,3.5vw,24px); letter-spacing: 3px;
+  transition: all .2s;
+}
+.shootBtn:hover { background: var(--cream); color: var(--navy); }
+.shootBtn:disabled { opacity: .35; cursor: not-allowed; }
+.statusTxt { font-family: var(--font-hand); font-size: 16px; color: #555; text-align: center; letter-spacing: 1px; min-height: 24px; }
+
+/* slot */
+.slotBar { border-top: 3px solid var(--navy); padding: 10px; background: rgba(255,255,255,.5); display: flex; align-items: center; gap: 12px; }
+.slotBox { width: 40px; height: 14px; background: #111; border-radius: 6px; border: 2px solid #444; position: relative; overflow: visible; flex-shrink: 0; }
+.ejectAnim { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); animation: ejectUp 1.2s cubic-bezier(.2,.8,.4,1) forwards; font-size: 18px; }
+@keyframes ejectUp { from{transform:translateX(-50%) translateY(0)} to{transform:translateX(-50%) translateY(-120px);opacity:0} }
+.slotTxt { font-family: var(--font-hand); font-size: 13px; color: #555; }
+
+/* right col */
+.layoutRow { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.layoutChip {
+  flex-shrink: 0; padding: 6px 12px; border: 2px solid #ccc; border-radius: 20px;
+  font-size: 10px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+  white-space: nowrap; background: #fff; color: #555; transition: all .15s;
+}
+.layoutChipActive { border-color: var(--navy); background: var(--navy); color: var(--cream); }
+
+.actionRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.act {
+  flex: 1; min-width: 100px; padding: 10px 8px; border: 2px solid var(--navy); background: #fff;
+  font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
+  transition: all .15s; color: var(--navy); text-align: center;
+}
+.act:hover, .actPrimary { background: var(--navy); color: var(--cream); }
+.actPrimary:hover { background: var(--cream); color: var(--navy); }
+.newStripBtn {
+  width: 100%; padding: 10px 14px; background: var(--navy); color: var(--cream);
+  font-family: var(--font-hand); font-size: 15px; letter-spacing: 1px;
+  border: 2px solid var(--navy); transition: all .2s; text-align: left;
+}
+.newStripBtn:hover { background: var(--cream); color: var(--navy); }
+@media (max-width: 480px) {
+  .actionRow { flex-direction: column; }
+  .act { min-width: unset; }
+}

@@ -1,0 +1,26 @@
+:root {
+  --cream: #f0ede6;
+  --navy: #1e2d4a;
+  --blue: #5b8fd4;
+  --silver: #b8bfc8;
+  --check2: #f5f0c0;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button { cursor: pointer; font-family: var(--font-body); }
+a { text-decoration: none; }
+
+/* scrollbar hide utility */
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
