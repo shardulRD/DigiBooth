@@ -33,8 +33,6 @@ export default function Shoot({ initialLayout = 0, onLayoutChange }) {
 
   useEffect(() => { startCamera(); }, [startCamera]);
 
-  const getLiveFilter = useCallback(() => curFilter, [curFilter]);
-
   // countdown helper
   const runCountdown = (n) => new Promise(res => {
     let c = n;
